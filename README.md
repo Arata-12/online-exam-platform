@@ -41,6 +41,6 @@ Vanilla JS & modern| CSS3 | HTML5
    git clone https://github.com/Arata-12/online-exam-platform.git
    cd online-exam-platform
    npm install
-   ```bash
+   ```
 3. **configure .env db**
    - make sure adding the db name as platform_exam and keep port as 3000
