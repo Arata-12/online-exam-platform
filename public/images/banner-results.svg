@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" fill="none">
+  <defs>
+    <linearGradient id="bgRes" x1="0" y1="0" x2="300" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#293ad6"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="150" rx="10" fill="url(#bgRes)"/>
+  <circle cx="252" cy="34" r="44" fill="#bfdbfe" opacity="0.55"/>
+
+  <!-- Analytics card -->
+  <rect x="38" y="20" width="224" height="110" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <!-- Grid lines -->
+  <line x1="60" y1="108" x2="210" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="60" y1="80" x2="210" y2="80" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="60" y1="52" x2="210" y2="52" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Bars -->
+  <rect x="70" y="76" width="22" height="32" rx="5" fill="#bfdbfe"/>
+  <rect x="104" y="58" width="22" height="50" rx="5" fill="#93c5fd"/>
+  <rect x="138" y="42" width="22" height="66" rx="5" fill="url(#barGrad)"/>
+  <rect x="172" y="34" width="22" height="74" rx="5" fill="#10b981"/>
+
+  <!-- Trend check badge -->
+  <circle cx="234" cy="54" r="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <path d="M226 54 L231.5 59.5 L242 48.5" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="218" y="84" width="32" height="7" rx="3.5" fill="#12186e" opacity="0.8"/>
+  <rect x="222" y="96" width="24" height="6" rx="3" fill="#94a3b8" opacity="0.6"/>
+</svg>

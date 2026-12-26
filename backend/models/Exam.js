@@ -31,28 +31,32 @@ export const getExamById = (examId) => {
 };
 
 
-export const updateExam = (examId, updatedData) => {
+export const updateExam = (examId, teacherId, updatedData) => {
   return new Promise((resolve, reject) => {
     const { title, description, target_audience } = updatedData;
     const sql = `
       UPDATE \`exams\`
       SET \`title\` = ?, \`description\` = ?, \`target_audience\` = ?
-      WHERE \`id\` = ?
+      WHERE \`id\` = ? AND \`teacher_id\` = ?
     `;
-    db.query(sql, [title, description, target_audience, examId], (err, result) => {
-      if (err) return reject(err);
-      resolve(result);
-    });
+    db.query(
+      sql,
+      [title, description, target_audience, examId, teacherId],
+      (err, result) => {
+        if (err) return reject(err);
+        resolve(result);
+      },
+    );
   });
 };
 
-export const deleteExam = (examId) => {
+export const deleteExam = (examId, teacherId) => {
   return new Promise((resolve, reject) => {
     const sql = `
       DELETE FROM \`exams\`
-      WHERE \`id\` = ?
+      WHERE \`id\` = ? AND \`teacher_id\` = ?
     `;
-    db.query(sql, [examId], (err, result) => {
+    db.query(sql, [examId, teacherId], (err, result) => {
       if (err) return reject(err);
       resolve(result);
     });

@@ -119,7 +119,7 @@ export const getExamStudents = async (req, res) => {
 
   try {
     const exams = await query(
-      `SELECT e.id, e.title FROM EXAMS e WHERE e.teacher_id = ?`,
+      `SELECT e.id, e.title FROM exams e WHERE e.teacher_id = ?`,
       [teacherId]
     );
 
@@ -132,9 +132,9 @@ export const getExamStudents = async (req, res) => {
           u.first_name, u.last_name,
           se.created_at AS assigned_date,
           r.status
-        FROM STUDENT_EXAMS se
-        JOIN USERS u ON u.id = se.student_id
-        LEFT JOIN RESULTS r ON r.student_exam_id = se.id
+        FROM student_exams se
+        JOIN users u ON u.id = se.student_id
+        LEFT JOIN results r ON r.student_exam_id = se.id
         WHERE se.exam_id = ?
         `,
         [exam.id]
@@ -171,7 +171,7 @@ export const getTeacherResults = async (req, res) => {
     // Fetch all exams created by this teacher
     const [exams] = await db.promise().query(`
       SELECT id AS exam_id, title AS exam_title
-      FROM EXAMS
+      FROM exams
       WHERE teacher_id = ?
       ORDER BY created_at DESC
     `, [teacherId]);
@@ -186,9 +186,9 @@ export const getTeacherResults = async (req, res) => {
           R.total_score,
           R.status,
           R.submission_time
-        FROM STUDENT_EXAMS SE
-        JOIN USERS U ON SE.student_id = U.id
-        LEFT JOIN RESULTS R ON R.student_exam_id = SE.id
+        FROM student_exams SE
+        JOIN users U ON SE.student_id = U.id
+        LEFT JOIN results R ON R.student_exam_id = SE.id
         WHERE SE.exam_id = ?
       `, [exam.exam_id]);
 

@@ -1,17 +1,19 @@
 {
   "name": "online-exam-platform",
   "version": "1.0.0",
+  "private": true,
   "type": "module",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "nodemon backend/server.js"
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
   },
   "description": "Modern JS, Pure CSS, Node.js, Express, MySQL",
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
@@ -19,9 +21,9 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.1.1",
     "mysql2": "^3.14.0",
-    "nanoid": "^5.1.5",
-    "nodemon": "^3.1.9",
-    "online-exam-platform": "file:",
-    "path-to-regexp": "^8.2.0"
+    "nanoid": "^5.1.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   }
 }

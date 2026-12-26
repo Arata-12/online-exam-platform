@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none">
+  <defs>
+    <linearGradient id="bgTest" x1="0" y1="0" x2="300" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="blueTest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#293ad6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="180" rx="12" fill="url(#bgTest)"/>
+  <circle cx="54" cy="36" r="46" fill="#bfdbfe" opacity="0.55"/>
+  <circle cx="258" cy="148" r="44" fill="#93c5fd" opacity="0.35"/>
+
+  <!-- Focused Exam Sheet -->
+  <rect x="44" y="22" width="166" height="136" rx="14" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <rect x="62" y="38" width="130" height="10" rx="5" fill="#12186e"/>
+  <rect x="62" y="56" width="110" height="6" rx="3" fill="#94a3b8" opacity="0.65"/>
+
+  <!-- Checklist items -->
+  <rect x="62" y="74" width="14" height="14" rx="4" fill="#10b981"/>
+  <path d="M65.5 81 L68 83.5 L72.5 78.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="84" y="77.5" width="96" height="7" rx="3.5" fill="#334155"/>
+
+  <rect x="62" y="98" width="14" height="14" rx="4" fill="#10b981"/>
+  <path d="M65.5 105 L68 107.5 L72.5 102.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="84" y="101.5" width="84" height="7" rx="3.5" fill="#334155"/>
+
+  <rect x="62" y="122" width="14" height="14" rx="4" fill="#eff6ff" stroke="#293ad6" stroke-width="2"/>
+  <rect x="84" y="125.5" width="104" height="7" rx="3.5" fill="#293ad6" opacity="0.8"/>
+
+  <!-- Stopwatch / Timer badge -->
+  <circle cx="232" cy="94" r="36" fill="#ffffff" stroke="#293ad6" stroke-width="4"/>
+  <rect x="224" y="49" width="16" height="7" rx="3" fill="#12186e"/>
+  <path d="M232 94 V74 M232 94 L246 102" stroke="#12186e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="232" cy="94" r="4" fill="#ef4444"/>
+</svg>

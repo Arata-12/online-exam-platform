@@ -1,13 +1,14 @@
 // flashed messages
 function showFlashMessage(message, type = 'success') {
-    const flash = document.getElementById('flash-message');
-    flash.textContent = message;
-    flash.className = `flash ${type}`;
-    flash.classList.remove('hidden');
-    setTimeout(() => flash.classList.add('hidden'), 3000);
-  }
+  const flash = document.getElementById('flash-message');
+  if (!flash) return;
+  flash.textContent = message;
+  flash.className = `flash ${type}`;
+  flash.classList.remove('hidden');
+  setTimeout(() => flash.classList.add('hidden'), 3000);
+}
 // ---------------------------------
-document.getElementById('notification').addEventListener('click', function() {
+document.getElementById('notification').addEventListener('click', function () {
   const flashMsg = document.createElement('div');
   flashMsg.textContent = 'This feature is coming soon...';
   flashMsg.style.position = 'fixed';
@@ -24,8 +25,8 @@ document.getElementById('notification').addEventListener('click', function() {
   document.body.appendChild(flashMsg);
 
   setTimeout(() => {
-      flashMsg.style.animation = 'fadeOut 0.3s ease-out';
-      setTimeout(() => flashMsg.remove(), 300);
+    flashMsg.style.animation = 'fadeOut 0.3s ease-out';
+    setTimeout(() => flashMsg.remove(), 300);
   }, 1000);
 });
 // ---------------------------------
@@ -42,57 +43,153 @@ window.addEventListener('click', (e) => {
     dropdown.classList.remove('show');
   }
 });
+
+// Logout handler
+const logoutBtn = document.getElementById('logout');
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    localStorage.removeItem('token');
+    localStorage.removeItem('user_type');
+    window.location.href = 'index.html';
+  });
+}
+
 // Highlight the active link in the sidebar
 const currentPage = window.location.pathname.split("/").pop();
 document.querySelectorAll('.sidebar-menu a').forEach(link => {
-if (link.getAttribute('href') === currentPage) {
-  link.classList.add('active');
-}
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active');
+  }
 });
 
-// This part handles the profile page for teachers.
-// It fetches the teacher's profile data and allows them to update it.
-  
-  document.addEventListener("DOMContentLoaded", () => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      showFlashMessage("You must log in first", "error");
-      return location.href = "login.html";
-    }
-  
-    // Fetch profile data
-    fetch("http://localhost:3000/api/teacher/profile", {
-      headers: { Authorization: `Bearer ${token}` }
+// Teacher profile load & rate-limited update
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById('profileForm');
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const defaultBtnText = submitBtn ? submitBtn.textContent : 'Update Profile';
+  const token = localStorage.getItem('token');
+  let isUpdating = false;
+  let lastSavedProfile = null;
+
+  if (!token) {
+    showFlashMessage("You must log in first", "error");
+    window.location.href = "login.html";
+    return;
+  }
+
+  // Fetch profile data
+  fetch(`${window.API_BASE_URL}/api/teacher/profile`, {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+    .then(async (res) => {
+      if (res.status === 401) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user_type');
+        window.location.href = "login.html";
+        return null;
+      }
+      return res.json();
     })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          const form = document.getElementById('profileForm');
-          for (let key in data.profile) {
-            if (form[key]) form[key].value = data.profile[key];
-          }
-        } else {
-          showFlashMessage("Failed to load profile", "error");
+    .then(data => {
+      if (!data) return;
+      if (data.success && form) {
+        for (let key in data.profile) {
+          if (form[key]) form[key].value = data.profile[key] ?? '';
         }
-      });
-  
-    // Submit profile update
-    document.getElementById('profileForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const formData = Object.fromEntries(new FormData(e.target));
-  
-      fetch("http://localhost:3000/api/teacher/profile", {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify(formData)
-      })
-        .then(res => res.json())
-        .then(data => {
-          showFlashMessage(data.message, data.success ? 'success' : 'error');
-        });
+        lastSavedProfile = {
+          first_name: (data.profile.first_name ?? '').trim(),
+          last_name: (data.profile.last_name ?? '').trim(),
+          Institution: (data.profile.Institution ?? '').trim(),
+          filiere: (data.profile.filiere ?? '').trim(),
+        };
+      } else {
+        showFlashMessage(data.message || "Failed to load profile", "error");
+      }
+    })
+    .catch(() => {
+      showFlashMessage("Failed to load profile", "error");
     });
-  });
-  
+
+  // Submit profile update
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isUpdating) return;
+
+      const formData = {
+        first_name: form.first_name.value.trim(),
+        last_name: form.last_name.value.trim(),
+        Institution: form.Institution.value.trim(),
+        filiere: form.filiere.value.trim(),
+      };
+
+      if (
+        lastSavedProfile &&
+        formData.first_name === lastSavedProfile.first_name &&
+        formData.last_name === lastSavedProfile.last_name &&
+        formData.Institution === lastSavedProfile.Institution &&
+        formData.filiere === lastSavedProfile.filiere
+      ) {
+        showFlashMessage("No changes to save", "error");
+        return;
+      }
+
+      isUpdating = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Updating...';
+      }
+
+      let cooldownMs = 0;
+      try {
+        const res = await fetch(`${window.API_BASE_URL}/api/teacher/profile`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (res.status === 401) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user_type');
+          window.location.href = "login.html";
+          return;
+        }
+
+        const data = await res.json();
+
+        if (res.status === 429) {
+          showFlashMessage(data.message || "Too many requests. Please wait a minute.", "error");
+          cooldownMs = 5000;
+          return;
+        }
+
+        if (res.ok && data.success) {
+          lastSavedProfile = { ...formData };
+          showFlashMessage(data.message || "Profile updated successfully", "success");
+          cooldownMs = 3000;
+        } else {
+          showFlashMessage(data.message || "Failed to update profile", "error");
+        }
+      } catch {
+        showFlashMessage("Failed to update profile", "error");
+      } finally {
+        const release = () => {
+          isUpdating = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultBtnText;
+          }
+        };
+        if (cooldownMs > 0) {
+          setTimeout(release, cooldownMs);
+        } else {
+          release();
+        }
+      }
+    });
+  }
+});

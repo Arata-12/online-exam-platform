@@ -74,7 +74,8 @@ export const RegisterUser = async (req, res) => {
 
     // hash password
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const saltRounds = Number(process.env.BCRYPT_SALT_ROUNDS) || 10;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
 
     // creating user
 
@@ -109,13 +110,10 @@ export const LoginUser = async (req, res) => {
 
     // find user by email
     const user = await findUserByEmail(email);
-    if (!user) {
-      return res.status(400).json({ message: "User Not Found!" });
-    }
     // Compare passwords
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return res.status(401).json({ message: "Invalid password" });
+    const isMatch = user ? await bcrypt.compare(password, user.password) : false;
+    if (!user || !isMatch) {
+      return res.status(401).json({ message: "Invalid email or password" });
     }
     // create token JWT
     const token = jwt.sign(
@@ -125,7 +123,7 @@ export const LoginUser = async (req, res) => {
         user_type: user.user_type,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "3h" },
+      { expiresIn: process.env.JWT_EXPIRES_IN || "3h" },
     );
 
     res.status(200).json({

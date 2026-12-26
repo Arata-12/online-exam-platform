@@ -205,7 +205,7 @@ const examId = new URLSearchParams(window.location.search).get("examId");
 const token = localStorage.getItem("token");
 
 // Fetch exam info
-fetch(`http://localhost:3000/api/exams/${examId}`, {
+fetch(`${window.API_BASE_URL}/api/exams/${examId}`, {
   headers: {
     "Authorization": `Bearer ${token}`
   }
@@ -226,7 +226,7 @@ fetch(`http://localhost:3000/api/exams/${examId}`, {
 // Delete button
 document.getElementById("delete-exam-btn").addEventListener("click", () => {
   if (confirm("Are you sure you want to delete this exam?")) {
-    fetch(`http://localhost:3000/api/exams/${examId}/delete`, {
+    fetch(`${window.API_BASE_URL}/api/exams/${examId}/delete`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`
@@ -266,7 +266,7 @@ saveBtn.addEventListener("click", () => {
     target_audience: document.getElementById("edit-audience").value
   };
 
-  fetch(`http://localhost:3000/api/exams/${examId}/update`, {
+  fetch(`${window.API_BASE_URL}/api/exams/${examId}/update`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -289,7 +289,7 @@ saveBtn.addEventListener("click", () => {
 
 // ------------------------------------------------
 // === Fetch Questions and Update Count ===
-fetch(`http://localhost:3000/api/questions/${examId}/questions`, {
+fetch(`${window.API_BASE_URL}/api/questions/${examId}/questions`, {
   headers: {
     Authorization: `Bearer ${token}`
   }
@@ -397,7 +397,7 @@ document.getElementById('save-question-btn').addEventListener('click', async () 
   }
 
   try {
-    const res = await fetch(`http://localhost:3000/api/questions/${examId}/questions/add`, {
+    const res = await fetch(`${window.API_BASE_URL}/api/questions/${examId}/questions/add`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`
@@ -434,7 +434,7 @@ document.addEventListener('click', async (e) => {
       currentQuestionId = e.target.closest('.question-card').dataset.questionId;
       
       // Fetch question data
-      const response = await fetch(`http://localhost:3000/api/questions/${currentQuestionId}/questionwithanswers`, {
+      const response = await fetch(`${window.API_BASE_URL}/api/questions/${currentQuestionId}/questionwithanswers`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -525,7 +525,7 @@ editForm.addEventListener('submit', async (e) => {
   // }
 
   try {
-    const response = await fetch(`http://localhost:3000/api/questions/${currentQuestionId}/update`, {
+    const response = await fetch(`${window.API_BASE_URL}/api/questions/${currentQuestionId}/update`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -547,22 +547,6 @@ editForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Update UI after edit
-function updateQuestionInUI(updatedQuestion) {
-  const questionCard = document.querySelector(`[data-question-id="${currentQuestionId}"]`);
-  
-  // Update basic info
-  questionCard.querySelector('.question-content').textContent = updatedQuestion.content;
-  questionCard.querySelector('.question-points').textContent = `${updatedQuestion.points} pts`;
-  // comming soon we have to complete core in first
-  // Update answers if needed
-//   if (updatedQuestion.question_type === 'qcm') {
-//     const optionsHtml = updatedQuestion.answers.map(a => `
-//       <div class="option ${a.is_correct ? 'correct' : ''}">${a.content}</div>
-//     `).join('');
-//     questionCard.querySelector('.question-options').innerHTML = optionsHtml;
-//   }
-}
 // ======================
 // Delete Question Handler
 // ======================
@@ -579,7 +563,7 @@ document.addEventListener('click', async (e) => {
 
     if (confirm('Are you sure you want to delete this question?')) {
       try {
-        const res = await fetch(`http://localhost:3000/api/questions/${currentQuestionId}/delete`, {
+        const res = await fetch(`${window.API_BASE_URL}/api/questions/${currentQuestionId}/delete`, {
           method: 'DELETE',
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -613,7 +597,7 @@ updateQuestionStats()
 // Helper Functions
 // ======================
 function updateQuestionInUI(question) {
-  const card = document.querySelector(`[data-question-id="${question.id}"]`);
+  const card = document.querySelector(`[data-question-id="${question.id || currentQuestionId}"]`);
   if (card) {
     card.querySelector('.question-content').textContent = question.content;
     card.querySelector('.question-points').textContent = `${question.points} pts`;

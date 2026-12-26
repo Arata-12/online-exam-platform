@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           try {
-              const response = await fetch('http://localhost:3000/api/student/start', {
+              const response = await fetch(`${window.API_BASE_URL}/api/student/start`, {
                   method: 'POST',
                   headers: {
                       'Content-Type': 'application/json',
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
               return;
           }
 
-          const response = await fetch('http://localhost:3000/api/student/exams-list', {
+          const response = await fetch(`${window.API_BASE_URL}/api/student/exams-list`, {
               headers: {
                   'Authorization': `Bearer ${token}`
               }
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
   
       if (!coords.latitude || !coords.longitude) {
-        const ipResponse = await fetch('https://ipapi.co/json/');
+        const ipResponse = await fetch(window.GEO_API_URL);
         const ipData = await ipResponse.json();
         coords = {
           latitude: ipData.latitude,
@@ -230,9 +230,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const token = localStorage.getItem('token');
       
-      const response = await fetch(`http://localhost:3000/api/student/${examId}/start`, {
+      const response = await fetch(`${window.API_BASE_URL}/api/student/${examId}/start`, {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({

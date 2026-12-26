@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  fetch("http://localhost:3000/api/teacher/dashboard", {
+  fetch(`${window.API_BASE_URL}/api/teacher/dashboard`, {
     headers: {
       Authorization: `Bearer ${token}`,
     }

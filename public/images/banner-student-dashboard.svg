@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none">
+  <defs>
+    <linearGradient id="bgSD" x1="0" y1="0" x2="300" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="blueSD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#293ad6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="180" rx="12" fill="url(#bgSD)"/>
+  <circle cx="256" cy="36" r="52" fill="#bfdbfe" opacity="0.55"/>
+  <circle cx="44" cy="150" r="42" fill="#93c5fd" opacity="0.38"/>
+
+  <!-- Main dashboard card -->
+  <rect x="34" y="24" width="204" height="132" rx="14" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <rect x="52" y="40" width="90" height="10" rx="5" fill="#12186e"/>
+  <rect x="52" y="56" width="128" height="7" rx="3.5" fill="#94a3b8" opacity="0.6"/>
+
+  <!-- Exam rows -->
+  <rect x="52" y="76" width="168" height="28" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <circle cx="68" cy="90" r="7" fill="#10b981"/>
+  <path d="M65 90 L67.2 92.2 L71.2 87.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="84" y="86.5" width="76" height="7" rx="3.5" fill="#1e3a8a"/>
+  <rect x="174" y="83" width="36" height="14" rx="7" fill="#10b981"/>
+
+  <rect x="52" y="112" width="168" height="28" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="68" cy="126" r="7" fill="url(#blueSD)"/>
+  <rect x="84" y="122.5" width="66" height="7" rx="3.5" fill="#334155"/>
+  <rect x="174" y="119" width="36" height="14" rx="7" fill="url(#blueSD)"/>
+
+  <!-- Floating Graduation Cap Badge -->
+  <circle cx="244" cy="124" r="28" fill="#12186e"/>
+  <path d="M224 121 L244 111 L264 121 L244 131 Z" fill="#ffffff"/>
+  <path d="M233 126 V135 C233 138 255 138 255 135 V126" stroke="#93c5fd" stroke-width="2.5" fill="none"/>
+</svg>

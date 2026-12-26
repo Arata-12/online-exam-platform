@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" fill="none">
+  <defs>
+    <linearGradient id="bgCreate" x1="0" y1="0" x2="300" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="blueCreate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#293ad6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="150" rx="10" fill="url(#bgCreate)"/>
+  <circle cx="255" cy="30" r="46" fill="#bfdbfe" opacity="0.6"/>
+  <circle cx="48" cy="128" r="36" fill="#93c5fd" opacity="0.4"/>
+
+  <!-- Document card -->
+  <rect x="66" y="20" width="144" height="110" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <rect x="84" y="36" width="68" height="9" rx="4.5" fill="#12186e"/>
+  <rect x="84" y="54" width="104" height="7" rx="3.5" fill="#94a3b8" opacity="0.65"/>
+  <rect x="84" y="69" width="88" height="7" rx="3.5" fill="#94a3b8" opacity="0.45"/>
+
+  <!-- Mini QCM preview rows -->
+  <rect x="84" y="86" width="106" height="14" rx="4" fill="#eff6ff"/>
+  <circle cx="93" cy="93" r="3.5" fill="#293ad6"/>
+  <rect x="103" y="90.5" width="60" height="5" rx="2.5" fill="#293ad6" opacity="0.7"/>
+
+  <rect x="84" y="106" width="106" height="14" rx="4" fill="#f8fafc"/>
+  <circle cx="93" cy="113" r="3.5" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="103" y="110.5" width="48" height="5" rx="2.5" fill="#94a3b8" opacity="0.6"/>
+
+  <!-- Floating Plus Badge -->
+  <circle cx="218" cy="96" r="26" fill="url(#blueCreate)"/>
+  <path d="M218 84 V108 M206 96 H230" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("token");
   if (!token) return;
 
-  fetch("http://localhost:3000/api/teacher/exam-students", {
+  fetch(`${window.API_BASE_URL}/api/teacher/exam-students`, {
     headers: {
       Authorization: `Bearer ${token}`
     }

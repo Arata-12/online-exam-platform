@@ -4,18 +4,23 @@ import fs from 'fs';
 import path from 'path';
 
 
+const dbName = (process.env.DB_NAME || 'platform_exam').trim();
+
 const db = mysql.createConnection({
   host: process.env.DB_HOST,      
   user: process.env.DB_USER,     
   password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  database: dbName,
   multipleStatements: true
 });
 
 export function executeSqlFile(filePath) {
   return new Promise((resolve, reject) => {
     const fullPath = path.resolve(filePath);
-    const sql = fs.readFileSync(fullPath, 'utf8');
+    let sql = fs.readFileSync(fullPath, 'utf8');
+    if (/^[a-zA-Z0-9_]+$/.test(dbName) && dbName !== 'platform_exam') {
+      sql = sql.replace(/\bplatform_exam\b/g, dbName);
+    }
     
     db.query(sql, (err, results) => {
       if (err) {

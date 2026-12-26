@@ -61,7 +61,7 @@ function showFlashMessage(message, type = 'success') {
 // -------------------------------------------------
 // START results teacher page logic
 document.addEventListener('DOMContentLoaded', () => {
-    fetch('http://localhost:3000/api/teacher/results', {
+    fetch(`${window.API_BASE_URL}/api/teacher/results`, {
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('token')}` 
       }

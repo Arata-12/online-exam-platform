@@ -34,7 +34,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 document.addEventListener('DOMContentLoaded', () => {
     const token = localStorage.getItem('token');
     const urlParams = new URLSearchParams(window.location.search);
-    const studentExamId = urlParams.get('exam_id');
+    const studentExamId = urlParams.get('student_exam_id') || urlParams.get('exam_id');
     
     // DOM Elements
     const elements = {
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Fetch Result Data
     const fetchResultData = async () => {
         try {
-            const response = await fetch(`http://localhost:3000/api/student/result/${studentExamId}`, {
+            const response = await fetch(`${window.API_BASE_URL}/api/student/result/${studentExamId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
 
@@ -60,7 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const { result } = await response.json();
             populateResultData(result);
-            setupLogout();
 
         } catch (error) {
             console.error('Error:', error);
@@ -154,14 +153,30 @@ const renderAnswerOptions = (answer, showCorrect = false) => {
       </div>
     `;
   };
-    // Logout Handler
-    const setupLogout = () => {
-        document.getElementById('logout').addEventListener('click', (e) => {
+    // Header Dropdown & Logout Handlers
+    const userDropdownToggle = document.getElementById('userDropdownToggle');
+    const userDropdown = document.getElementById('userDropdown');
+    if (userDropdownToggle && userDropdown) {
+        userDropdownToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            userDropdown.classList.toggle('show');
+        });
+        window.addEventListener('click', (e) => {
+            if (!userDropdownToggle.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.classList.remove('show');
+            }
+        });
+    }
+
+    const logoutBtn = document.getElementById('logout');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
             e.preventDefault();
             localStorage.removeItem('token');
+            localStorage.removeItem('user_type');
             window.location.href = 'login.html';
         });
-    };
+    }
 
     // Initialize
     fetchResultData();

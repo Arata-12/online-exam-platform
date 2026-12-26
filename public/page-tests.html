@@ -28,11 +28,11 @@
             <ul class="dropdown" id="userDropdown">
                 <li>
                     <i class="fa-solid fa-user"></i>
-                    <a href="#">Profile</a>
+                    <a href="profilestudent.html">Profile</a>
                 </li>
                 <li>
                     <i class="fa-solid fa-right-from-bracket"></i>
-                    <a href="#" id="logout">Logout</a>
+                    <a href="index.html" id="logout">Logout</a>
                 </li>
             </ul>
         </div>
@@ -42,7 +42,7 @@
     <!-- start MY group  -->
     <section class="my-group-box">
         <div class="photo-my-group">
-            <img src="images/tests.gif" alt="">
+            <img src="images/banner-exam-test.svg" alt="Exam in Progress">
         </div>
         <div class="group">
             <h2 class="group-main-title">EXAMS</h2>
@@ -60,7 +60,7 @@
     <section>
         <div class="exam-container">
             <div class="exam-header">
-            <div class="exam-title">JavaScript Exam</div>
+            <div class="exam-title" id="exam-title">Loading Exam...</div>
             <div class="timer">Time left: <span id="timer">30</span> seconds</div>
         </div>
     
@@ -93,9 +93,32 @@
         </button>
         </div>
     </section>
+
+    <!-- Submit Exam Confirmation Modal -->
+    <div id="submit-confirm-modal" class="confirm-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+        <div class="confirm-modal-card">
+            <div class="confirm-modal-icon">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h3 id="submit-modal-title">Submit Your Exam?</h3>
+            <p class="confirm-modal-desc">
+                Once you submit, your answers will be finalized and you won't be able to edit them.
+            </p>
+            <div class="confirm-modal-meta" id="submit-modal-meta"></div>
+            <div class="confirm-modal-actions">
+                <button type="button" id="cancel-submit-btn" class="confirm-btn confirm-btn-secondary">
+                    Review Answer
+                </button>
+                <button type="button" id="confirm-submit-btn" class="confirm-btn confirm-btn-primary">
+                    <i class="fa-solid fa-check"></i> Confirm &amp; Submit
+                </button>
+            </div>
+        </div>
+    </div>
     
     <!--start list Exams  -->
     <!-- js -->
+    <script src="js/config.js"></script>
     <script src="js/test-page-student.js"></script>
  
 </body>

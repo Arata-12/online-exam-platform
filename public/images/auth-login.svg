@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" fill="none">
+  <defs>
+    <linearGradient id="bgLogin" x1="0" y1="0" x2="500" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#293ad6"/>
+      <stop offset="100%" stop-color="#12186e"/>
+    </linearGradient>
+    <filter id="loginShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e3a8a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Soft backdrop -->
+  <rect width="500" height="400" rx="20" fill="url(#bgLogin)"/>
+  <circle cx="110" cy="95" r="76" fill="#bfdbfe" opacity="0.55"/>
+  <circle cx="405" cy="315" r="84" fill="#93c5fd" opacity="0.38"/>
+
+  <!-- Auth card -->
+  <g filter="url(#loginShadow)">
+    <rect x="92" y="72" width="270" height="256" rx="18" fill="#ffffff"/>
+    <!-- Avatar circle -->
+    <circle cx="227" cy="126" r="30" fill="#e0e7ff"/>
+    <circle cx="227" cy="118" r="11" fill="#293ad6"/>
+    <path d="M207 146 C209 135 245 135 247 146" fill="#293ad6"/>
+
+    <!-- Input 1 (email) -->
+    <rect x="122" y="174" width="210" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <circle cx="139" cy="190" r="5" fill="#93c5fd"/>
+    <rect x="152" y="186.5" width="110" height="7" rx="3.5" fill="#64748b" opacity="0.7"/>
+
+    <!-- Input 2 (password dots) -->
+    <rect x="122" y="218" width="210" height="32" rx="8" fill="#eff6ff" stroke="#293ad6" stroke-width="1.6"/>
+    <circle cx="142" cy="234" r="3.5" fill="#12186e"/>
+    <circle cx="155" cy="234" r="3.5" fill="#12186e"/>
+    <circle cx="168" cy="234" r="3.5" fill="#12186e"/>
+    <circle cx="181" cy="234" r="3.5" fill="#12186e"/>
+    <circle cx="194" cy="234" r="3.5" fill="#12186e"/>
+    <circle cx="207" cy="234" r="3.5" fill="#12186e"/>
+    <circle cx="220" cy="234" r="3.5" fill="#12186e"/>
+
+    <!-- Sign in CTA -->
+    <rect x="122" y="266" width="210" height="36" rx="10" fill="url(#shieldGrad)"/>
+    <text x="227" y="288.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Sign In Securely</text>
+  </g>
+
+  <!-- Floating Shield Lock -->
+  <g filter="url(#loginShadow)">
+    <path d="M366 106 L422 128 V178 C422 214 397 242 366 254 C335 242 310 214 310 178 V128 L366 106 Z" fill="url(#shieldGrad)"/>
+    <path d="M366 118 L410 135 V176 C410 205 391 228 366 239 C341 228 322 205 322 176 V135 L366 118 Z" fill="#3b82f6" opacity="0.28"/>
+    <!-- Padlock inside shield -->
+    <path d="M352 174 V162 C352 154.3 358.3 148 366 148 C373.7 148 380 154.3 380 162 V174" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="344" y="172" width="44" height="34" rx="7" fill="#ffffff"/>
+    <circle cx="366" cy="186" r="4.5" fill="#12186e"/>
+    <rect x="364" y="188" width="4" height="9" rx="2" fill="#12186e"/>
+  </g>
+
+  <!-- Verified Check Pill -->
+  <g filter="url(#loginShadow)">
+    <rect x="314" y="282" width="128" height="44" rx="22" fill="#ffffff"/>
+    <circle cx="338" cy="304" r="13" fill="#10b981"/>
+    <path d="M332.5 304 L336.5 308 L344 299.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="308" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#12186e">JWT Protected</text>
+  </g>
+</svg>
